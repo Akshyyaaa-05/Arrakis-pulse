@@ -157,9 +157,9 @@ See [data/assumptions.md](data/assumptions.md) for the complete formula and cons
 
 ---
 
-## Short Demo Walkthrough (`seed = 42`)
+## Short Demo Walkthrough (`seed = 2026`)
 
-1. **Open `http://127.0.0.1:5000/`** — Default **seed `42`** loads in **Combined** view showing Base Camp `B` at `(1, 15)` (`rocky`, low spice `0.1`), Extraction Sites `S1` `(15, 5)`, `S2` `(15, 17)`, and `S3` `(0, 0)`, with an emerald halo highlighting recommended `S1`.
+1. **Open `http://127.0.0.1:5000/`** — Default **seed `2026`** loads in **Combined** view showing Base Camp `B` at `(1, 15)` (`rocky`, low spice `0.1`), Extraction Sites `S1` `(15, 5)`, `S2` `(15, 17)`, and `S3` `(0, 0)`, with an emerald halo highlighting recommended `S1`.
 2. **Toggle map views** — Switch across **Terrain**, **Spice Heatmap**, **Combined**, and **Threat**. Click any cell (or use Arrow keys + Enter/Space) to inspect terrain, spice, traversal cost, seismic activity, and threat explanation breakdown.
 3. **Preview simulated forecast** — In **Threat** view, click **`+1`** to inspect propagation and decay, then click a dashed **Forecast** pill to show the clearly labeled simulated forecast overlay and banner. Click **Back to Current** to return to full explanations.
 4. **Test water constraint trade-off** — In **Extraction Intelligence**, change **Water Budget (WU)** from `100` to **`85`** and click **Update Plan**. Notice the recommendation flips from `SITE-1` (`92.51 WU`, now infeasible) to **`SITE-2`** (`72.10 WU`), and the emerald map halo moves to `S2`.
