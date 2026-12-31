@@ -1,16 +1,28 @@
 """Central configuration settings for Arrakis Pulse."""
 
+import os
 from pathlib import Path
+import tempfile
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
+
+
+def _default_database_path() -> str:
+    """Use an explicit DATABASE_PATH env var, or /tmp on Vercel's read-only filesystem."""
+    explicit_path = os.environ.get("DATABASE_PATH")
+    if explicit_path:
+        return explicit_path
+    if os.environ.get("VERCEL"):
+        return str(Path(tempfile.gettempdir()) / "arrakis_pulse.db")
+    return str(DATA_DIR / "arrakis_pulse.db")
 
 
 class Config:
     """Base configuration shared across environments."""
 
     APP_NAME = "Arrakis Pulse"
-    DATABASE_PATH = str(DATA_DIR / "arrakis_pulse.db")
+    DATABASE_PATH = _default_database_path()
     DEBUG = False
     TESTING = False
 
